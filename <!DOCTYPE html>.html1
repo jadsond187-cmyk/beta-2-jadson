@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>BETA1 • Relógio</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#0b0000;
+    font-family:Arial, sans-serif;
+}
+
+/* RELÓGIO */
+.clock{
+    width:360px;
+    height:360px;
+    border:10px solid darkred;
+    border-radius:50%;
+    position:relative;
+    background:black;
+}
+
+/* NÚMEROS */
+.number{
+    position:absolute;
+    width:100%;
+    height:100%;
+    text-align:center;
+    transform:rotate(calc(var(--n) * 30deg));
+}
+
+.number span{
+    display:block;
+    font-size:26px;
+    font-weight:bold;
+    color:white;
+    transform:rotate(calc(var(--n) * -30deg));
+    margin-top:12px;
+}
+
+/* PONTEIROS */
+.hand{
+    position:absolute;
+    bottom:50%;
+    left:50%;
+    transform-origin:bottom;
+    transform:translateX(-50%);
+}
+
+.hour{
+    width:8px;
+    height:90px;
+    background:white;
+}
+
+.minute{
+    width:5px;
+    height:130px;
+    background:#ccc;
+}
+
+.second{
+    width:2px;
+    height:150px;
+    background:red;
+}
+
+/* CENTRO */
+.center{
+    width:14px;
+    height:14px;
+    background:red;
+    border-radius:50%;
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+}
+</style>
+</head>
+
+<body>
+
+<div class="clock">
+
+    <!-- NÚMEROS 1–12 -->
+    <div class="number" style="--n:1"><span>1</span></div>
+    <div class="number" style="--n:2"><span>2</span></div>
+    <div class="number" style="--n:3"><span>3</span></div>
+    <div class="number" style="--n:4"><span>4</span></div>
+    <div class="number" style="--n:5"><span>5</span></div>
+    <div class="number" style="--n:6"><span>6</span></div>
+    <div class="number" style="--n:7"><span>7</span></div>
+    <div class="number" style="--n:8"><span>8</span></div>
+    <div class="number" style="--n:9"><span>9</span></div>
+    <div class="number" style="--n:10"><span>10</span></div>
+    <div class="number" style="--n:11"><span>11</span></div>
+    <div class="number" style="--n:12"><span>12</span></div>
+
+    <!-- PONTEIROS -->
+    <div class="hand hour" id="hour"></div>
+    <div class="hand minute" id="minute"></div>
+    <div class="hand second" id="second"></div>
+
+    <div class="center"></div>
+</div>
+
+<script>
+const hourHand = document.getElementById("hour");
+const minuteHand = document.getElementById("minute");
+const secondHand = document.getElementById("second");
+
+function atualizarRelogio(){
+    const agora = new Date();
+
+    const horas = agora.getHours() % 12;
+    const minutos = agora.getMinutes();
+    const segundos = agora.getSeconds();
+
+    hourHand.style.transform =
+        `translateX(-50%) rotate(${horas * 30 + minutos * 0.5}deg)`;
+
+    minuteHand.style.transform =
+        `translateX(-50%) rotate(${minutos * 6 + segundos * 0.1}deg)`;
+
+    secondHand.style.transform =
+        `translateX(-50%) rotate(${segundos * 6}deg)`;
+}
+
+setInterval(atualizarRelogio, 1000);
+atualizarRelogio();
+</script>
